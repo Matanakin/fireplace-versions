@@ -1,0 +1,91 @@
+diff --git a/libavfilter/vsrc_gfxcapture.c b/libavfilter/vsrc_gfxcapture.c
+index 19d8a8a..7da9bdf 100644
+--- a/libavfilter/vsrc_gfxcapture.c
++++ b/libavfilter/vsrc_gfxcapture.c
+@@ -66,6 +66,8 @@ static const AVOption gfxcapture_options[] = {
+     { "point",           "use point scaling",                 0,                      AV_OPT_TYPE_CONST,      { .i64 = GFX_SCALE_POINT },         0, 0, FLAGS, .unit = "scale_mode" },
+     { "bilinear",        "use bilinear scaling",              0,                      AV_OPT_TYPE_CONST,      { .i64 = GFX_SCALE_BILINEAR },      0, 0, FLAGS, .unit = "scale_mode" },
+     { "bicubic",         "use bicubic scaling",               0,                      AV_OPT_TYPE_CONST,      { .i64 = GFX_SCALE_BICUBIC },       0, 0, FLAGS, .unit = "scale_mode" },
++    { "sdr_white",       "tone-map an HDR source to SDR, given the brightness of SDR white in nits (0 = off)",
++                                                              OFFSET(sdr_white),      AV_OPT_TYPE_INT,        { .i64 = 0 },      0, 10000,      FLAGS },
+     { "output_fmt",      "desired output format",             OFFSET(out_fmt),        AV_OPT_TYPE_INT,        { .i64 = AV_PIX_FMT_BGRA },   0, INT_MAX, FLAGS, .unit = "output_fmt" },
+     { "8bit",            "output default 8 Bit format",       0,                      AV_OPT_TYPE_CONST,      { .i64 = AV_PIX_FMT_BGRA },         0, 0, FLAGS, .unit = "output_fmt" },
+     { "bgra",            "output 8 Bit BGRA",                 0,                      AV_OPT_TYPE_CONST,      { .i64 = AV_PIX_FMT_BGRA },         0, 0, FLAGS, .unit = "output_fmt" },
+diff --git a/libavfilter/vsrc_gfxcapture.h b/libavfilter/vsrc_gfxcapture.h
+index f541f9b..2cef0cd 100644
+--- a/libavfilter/vsrc_gfxcapture.h
++++ b/libavfilter/vsrc_gfxcapture.h
+@@ -67,6 +67,7 @@ typedef struct GfxCaptureContext {
+     int resize_mode;
+     int scale_mode;
+     int premult_alpha;
++    int sdr_white;
+ } GfxCaptureContext;
+ 
+ #ifdef __cplusplus
+diff --git a/libavfilter/vsrc_gfxcapture_shader.h b/libavfilter/vsrc_gfxcapture_shader.h
+index 3fe9d5e..eb2b327 100644
+--- a/libavfilter/vsrc_gfxcapture_shader.h
++++ b/libavfilter/vsrc_gfxcapture_shader.h
+@@ -34,7 +34,8 @@ static const char render_shader_src[] = HLSL_SHADER(
+         float2 uvMax;
+         uint to_unpremult;
+         uint to_srgb;
+-        uint2 pad;
++        float hdr_scale;
++        uint pad;
+     };
+ 
+     Texture2D t0 : register(t0);
+@@ -99,10 +100,21 @@ static const char render_shader_src[] = HLSL_SHADER(
+         return saturate(lerp(hi, lo, step(c, 0.0031308)));
+     }
+ 
++    float3 hdr_to_sdr(float3 c) {
++        c = max(c / hdr_scale, 0.0);
++        float m = max(c.r, max(c.g, c.b));
++        if (m <= 0.75)
++            return c;
++        float x = (m - 0.75) * 4.0;
++        return c * ((0.75 + 0.25 * x / (x + 1.0)) / m);
++    }
++
+     float4 fix_color(float4 c) {
+         if (to_unpremult || to_srgb)
+             c = unpremultiply(c);
+         if (to_srgb) {
++            if (hdr_scale > 0.0)
++                c.rgb = hdr_to_sdr(c.rgb);
+             c.rgb = linear_to_srgb(c.rgb);
+             if (!to_unpremult)
+                 c = premultiply(c);
+diff --git a/libavfilter/vsrc_gfxcapture_winrt.cpp b/libavfilter/vsrc_gfxcapture_winrt.cpp
+index ddc6a7d..e3db5d1 100644
+--- a/libavfilter/vsrc_gfxcapture_winrt.cpp
++++ b/libavfilter/vsrc_gfxcapture_winrt.cpp
+@@ -338,7 +338,7 @@ static int wgc_setup_gfxcapture_session(AVFilterContext *avctx)
+     ComPtr<IGraphicsCaptureSession5> session5;
+ 
+     DirectXPixelFormat fmt = DirectXPixelFormat::DirectXPixelFormat_B8G8R8A8UIntNormalized;
+-    if (cctx->out_fmt != AV_PIX_FMT_BGRA)
++    if (cctx->out_fmt != AV_PIX_FMT_BGRA || cctx->sdr_white)
+         fmt = DirectXPixelFormat::DirectXPixelFormat_R16G16B16A16Float;
+ 
+     CHECK_HR_RET(wgctx->capture_item->get_Size(&wgctx->cap_size));
+@@ -463,7 +463,7 @@ static int wgc_try_get_next_frame(AVFilterContext *avctx, ComPtr<IDirect3D11Capt
+         av_log(avctx, AV_LOG_VERBOSE, "Capture size changed to %dx%d\n", frame_size.Width, frame_size.Height);
+ 
+         DirectXPixelFormat fmt = DirectXPixelFormat::DirectXPixelFormat_B8G8R8A8UIntNormalized;
+-        if (cctx->out_fmt != AV_PIX_FMT_BGRA)
++        if (cctx->out_fmt != AV_PIX_FMT_BGRA || cctx->sdr_white)
+             fmt = DirectXPixelFormat::DirectXPixelFormat_R16G16B16A16Float;
+ 
+         CHECK_HR_RET(wgctx->frame_pool->Recreate(wgctx->d3d_device.Get(), fmt, CAPTURE_POOL_SIZE, frame_size));
+@@ -1369,6 +1369,7 @@ static int render_capture_to_frame(AVFilterContext *avctx, AVFrame *frame, const
+         cb_u[8] = !cctx->premult_alpha; // to_unpremult
+         cb_u[9] = src_tex_desc.Format == DXGI_FORMAT_R16G16B16A16_FLOAT &&
+                   dst_tex_desc.Format != DXGI_FORMAT_R16G16B16A16_FLOAT; // to_srgb
++        cb_f[10] = cctx->sdr_white / 80.f; // hdr_scale, scRGB 1.0 is 80 nits
+     }
+     def_ctx->Unmap(d3dctx->shader_cb.Get(), 0);
+ 
