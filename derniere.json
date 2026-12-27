@@ -1,13 +1,13 @@
 {
-  "version": "0.17.0",
+  "version": "0.19.0",
   "fichiers": {
     "windows": {
-      "chemin": "0.17.0/fireplace-windows.zip",
-      "sha256": "4a449a01fbd9d6930cdb9f9fcae722484c0d57ba8df0ed4c4c90d6599afddb00"
+      "chemin": "0.19.0/fireplace-0.19-windows.zip",
+      "sha256": "789cfb2b2cb5720b14dafc7ea9167993f23757ae334db1c3b1966eb2a5b747ce"
     },
     "macos": {
-      "chemin": "0.17.0/fireplace-macos.zip",
-      "sha256": "9a4ae030cdf0ef70dc58cac81f287ce346056edefec919cf0e4b5b675cd8ef8c"
+      "chemin": "0.19.0/fireplace-0.19-macos.zip",
+      "sha256": "a86613f094cadef50ff9c6450e1b14746f2a61894e9dd70c9668c64e3d42842f"
     }
   }
 }
