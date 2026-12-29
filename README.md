@@ -12,7 +12,7 @@
 
 ### [⬇️ Télécharger pour Windows](https://github.com/Matanakin/fireplace-versions/raw/main/0.34.0/fireplace-0.34-windows.zip) &nbsp;·&nbsp; [⬇️ Télécharger pour Mac](https://github.com/Matanakin/fireplace-versions/raw/main/0.34.0/fireplace-0.34-macos.zip)
 
-<img src="images/lagune.jpg" alt="L'accueil de FirePlace : les jeux flottent dans des gouttes d'eau reliées entre elles">
+<img src="images/intro.webp" alt="L'ouverture de FirePlace : des gouttes et des bulles montent d'un feu de camp, puis la dernière bulle éclate sur l'accueil">
 
 </div>
 
@@ -29,6 +29,10 @@ Tu as des jeux sur Steam, d'autres sur Epic, quelques-uns sur GOG, et des classi
 - 💾 **Il protège tes sauvegardes** d'émulateurs, et peut les faire suivre d'un ordinateur à l'autre.
 
 *Tout n'existe pas sur les deux systèmes : le [détail est plus bas](#windows-ou-mac-).*
+
+## Ta bibliothèque
+
+<img src="images/lagune.jpg" alt="L'accueil de FirePlace : les jeux flottent dans des gouttes d'eau reliées entre elles">
 
 ## La fiche d'un jeu
 
@@ -47,7 +51,13 @@ Sept styles d'interface, chacun avec ses couleurs, ses sons, sa musique et sa po
 | <img src="images/facon-xbox-360.jpg" alt="Style Façon Xbox 360"><br>**Façon Xbox 360** | <img src="images/enfilade.jpg" alt="Style Enfilade"><br>**Enfilade** |
 | <img src="images/colonie.jpg" alt="Style Organique, variante Colonie"><br>**Organique, Colonie** | <img src="images/cire.jpg" alt="Style Organique, variante Cire"><br>**Organique, Cire** |
 
-Le style de départ, tout en haut de la page, est **Organique, Lagune**.
+Le style de départ, montré plus haut, est **Organique, Lagune**.
+
+## Le cloud, sans quitter ton canapé
+
+Choisis tes services, et chacun a sa tuile dans ta bibliothèque. Tu peux aussi jouer à distance sur ta propre console.
+
+<img src="images/cloud.jpg" alt="Les services de cloud gaming dans la bibliothèque">
 
 ## Tes amis restent à portée de main
 
