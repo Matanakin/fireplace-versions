@@ -120,4 +120,4 @@ Ce dépôt contient les versions prêtes à installer, pas le code source de Fir
 
 Les captures montrent des jeux et des amis inventés. FirePlace n'est lié à aucun des fabricants ou magasins cités : leurs noms et marques leur appartiennent.
 
-FirePlace contient un FFmpeg réduit, sous licence LGPL 2.1 ; le dossier [`ffmpeg`](ffmpeg) contient de quoi le refaire.
+FirePlace contient un FFmpeg réduit, sous licence LGPL 2.1 ; le dossier [`ffmpeg`](ffmpeg) contient son code source et de quoi le refaire.
