@@ -10,7 +10,7 @@
 ![Windows 10 et 11](https://img.shields.io/badge/Windows-10%20et%2011-135e58)
 ![macOS 14.2 ou plus récent, puce Apple](https://img.shields.io/badge/macOS-14.2%2B%2C%20puce%20Apple-135e58)
 
-### [⬇️ Télécharger pour Windows](https://github.com/Matanakin/fireplace-versions/raw/main/0.46.0/fireplace-0.46-windows.zip) &nbsp;·&nbsp; [⬇️ Télécharger pour Mac](https://github.com/Matanakin/fireplace-versions/raw/main/0.46.0/fireplace-0.46-macos.zip)
+### [⬇️ Télécharger pour Windows](https://github.com/Matanakin/fireplace-versions/raw/main/0.47.0/fireplace-0.47-windows.zip) &nbsp;·&nbsp; [⬇️ Télécharger pour Mac](https://github.com/Matanakin/fireplace-versions/raw/main/0.47.0/fireplace-0.47-macos.zip)
 
 <img src="images/intro.webp" alt="L'ouverture de FirePlace : des gouttes et des bulles montent d'un feu de camp, puis la dernière bulle éclate sur l'accueil">
 
@@ -75,14 +75,14 @@ En pleine partie, maintiens les deux boutons du milieu de la manette : un pannea
 
 ### Windows
 
-1. [Télécharge le fichier](https://github.com/Matanakin/fireplace-versions/raw/main/0.46.0/fireplace-0.46-windows.zip) et extrais tout dans un dossier à toi, par exemple `C:\Jeux\FirePlace`. Évite `C:\Program Files`, où il ne pourrait pas se mettre à jour.
+1. [Télécharge le fichier](https://github.com/Matanakin/fireplace-versions/raw/main/0.47.0/fireplace-0.47-windows.zip) et extrais tout dans un dossier à toi, par exemple `C:\Jeux\FirePlace`. Évite `C:\Program Files`, où il ne pourrait pas se mettre à jour.
 2. Ouvre `fireplace.exe`.
 
 ### Mac
 
 Il faut une puce Apple et macOS 14.2 ou plus récent.
 
-1. [Télécharge le fichier](https://github.com/Matanakin/fireplace-versions/raw/main/0.46.0/fireplace-0.46-macos.zip), ouvre-le et glisse FirePlace dans Applications.
+1. [Télécharge le fichier](https://github.com/Matanakin/fireplace-versions/raw/main/0.47.0/fireplace-0.47-macos.zip), ouvre-le et glisse FirePlace dans Applications.
 2. Ouvre FirePlace. macOS dit qu'il ne peut pas le vérifier, car l'application n'est pas enregistrée auprès d'Apple : choisis « Terminé ».
 3. Va dans Réglages Système, « Confidentialité et sécurité », descends jusqu'à FirePlace et choisis « Ouvrir quand même ».
 
