@@ -42,16 +42,16 @@ Ton temps de jeu, la durée pour le finir, tes succès, tes dernières captures 
 
 ## Choisis ton ambiance
 
-Sept styles d'interface, chacun avec ses couleurs, ses sons, sa musique et sa police. Plusieurs rendent hommage à des consoles que tu as peut-être connues.
+Huit styles d'interface, chacun avec ses couleurs, ses sons, sa musique et sa police. Plusieurs rendent hommage à des consoles que tu as peut-être connues.
 
 | | |
 |:---:|:---:|
-| <img src="images/facon-playstation.jpg" alt="Style Façon PlayStation"><br>**Façon PlayStation** | <img src="images/facon-xbox.jpg" alt="Style Façon Xbox"><br>**Façon Xbox** |
-| <img src="images/facon-wii.jpg" alt="Style Façon Wii"><br>**Façon Wii** | <img src="images/facon-wii-u.jpg" alt="Style Façon Wii U"><br>**Façon Wii U** |
-| <img src="images/facon-xbox-360.jpg" alt="Style Façon Xbox 360"><br>**Façon Xbox 360** | <img src="images/enfilade.jpg" alt="Style Enfilade"><br>**Enfilade** |
-| <img src="images/colonie.jpg" alt="Style Organique, variante Colonie"><br>**Organique, Colonie** | <img src="images/cire.jpg" alt="Style Organique, variante Cire"><br>**Organique, Cire** |
+| <img src="images/facon-playstation.jpg" alt="Style PlayStation"><br>**PlayStation** | <img src="images/facon-xbox.jpg" alt="Style Xbox"><br>**Xbox** |
+| <img src="images/facon-wii.jpg" alt="Style Wii"><br>**Wii** | <img src="images/facon-wii-u.jpg" alt="Style Wii U"><br>**Wii U** |
+| <img src="images/facon-xbox-360.jpg" alt="Style Xbox 360"><br>**Xbox 360** | <img src="images/enfilade.jpg" alt="Style Enfilade"><br>**Enfilade** |
+| <img src="images/switch-2.jpg" alt="Style Switch 2"><br>**Switch 2** | <img src="images/lagune.jpg" alt="Style Organique"><br>**Organique** |
 
-Le style de départ, montré plus haut, est **Organique, Lagune**.
+Le style de départ est **Organique**.
 
 ## Le cloud, sans quitter ton canapé
 
