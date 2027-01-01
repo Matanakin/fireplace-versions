@@ -16,7 +16,9 @@
 
 ### 🎬 La présentation en vidéo
 
-<a href="https://github.com/Matanakin/fireplace-versions/blob/main/video/fireplace-0.50-presentation.mp4"><img src="images/presentation.jpg" alt="Regarder la vidéo de présentation de FirePlace, 5 minutes"></a>
+<a href="https://github.com/Matanakin/fireplace-versions/raw/main/video/fireplace-0.50-presentation.mp4"><img src="images/presentation.jpg" alt="Regarder la vidéo de présentation de FirePlace, 5 minutes"></a>
+
+*Clique sur l'image pour télécharger la vidéo (43 Mo, 5 minutes).*
 
 </div>
 
