@@ -14,6 +14,10 @@
 
 <img src="images/intro.webp" alt="L'ouverture de FirePlace : des gouttes et des bulles montent d'un feu de camp, puis la dernière bulle éclate sur l'accueil">
 
+### 🎬 La présentation en vidéo
+
+<a href="https://github.com/Matanakin/fireplace-versions/blob/main/video/fireplace-0.50-presentation.mp4"><img src="images/presentation.jpg" alt="Regarder la vidéo de présentation de FirePlace, 5 minutes"></a>
+
 </div>
 
 Tu as des jeux sur Steam, d'autres sur Epic, quelques-uns sur GOG, et des classiques dans un émulateur ? FirePlace les réunit dans une seule bibliothèque, belle à regarder et pensée pour la manette. Tu t'installes, tu choisis, tu joues.
